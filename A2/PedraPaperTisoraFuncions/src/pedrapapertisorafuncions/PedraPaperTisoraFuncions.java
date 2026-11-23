@@ -17,6 +17,41 @@ public class PedraPaperTisoraFuncions {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
+        int jugadaHumano, jugadaMaquina, quienGana, puntosHumano=0, puntosMaquina=0;
+        
+        do{
+            jugadaHumano = jugada();
+            jugadaMaquina = jugadaOrdenador();
+
+            impJugada("Has jugado ", jugadaHumano);
+            impJugada("La maquina juega ", jugadaMaquina);
+
+            quienGana = ganador(jugadaHumano, jugadaMaquina);
+
+            impGanador(quienGana);
+            if (quienGana==1) //huma
+            {
+                puntosHumano = aumentarMarcador(puntosHumano);
+            }
+            else if (quienGana==2) //huma
+            {
+                puntosMaquina = aumentarMarcador(puntosMaquina);
+            }
+
+            marcador(puntosHumano, puntosMaquina);
+            
+        }while(seguirJugando(puntosHumano, puntosMaquina));
+        
+        if (puntosHumano==3)
+        {
+            System.out.println("Has ganado la partida");
+        }
+        else
+        {
+            System.out.println("LOOOOSEEERR");
+        }
+        
+        
         //System.out.println("Jugada final " + jugada());
         //System.out.println("Maquina tira " + jugadaOrdenador());
         //impJugada("XXXXXX ", 3);
@@ -24,10 +59,17 @@ public class PedraPaperTisoraFuncions {
 //        marcador(3, 2);
         //System.out.println("puntos " + aumentarMarcador(3));
         //System.out.println("TIJERA, PAPEL " + ganador(2, 2) );
-        System.out.println("sigo jugando 3,2" + seguirJugando(3, 3));
+        //System.out.println("sigo jugando 3,2" + seguirJugando(3, 3));
         
     }
     
+    /**
+     * Si alguno ha llegado a 3 la funció dira que no debemos jugar más (false)
+     * sino true
+     * @param puntoJ1
+     * @param puntoJ2
+     * @return true/false
+     */
     public static boolean seguirJugando(int puntoJ1, int puntoJ2)
     {
         if (puntoJ1>=3 || puntoJ2>=3)
@@ -39,6 +81,13 @@ public class PedraPaperTisoraFuncions {
          return true;       
                 }
     }
+    
+    /**
+     * Decide en función de la jugada quien ha ganado
+     * @param choosePlayer1 jugada del primer jugador
+     * @param choosePlayer2 jugada del segundo jugador
+     * @return 0 empate, 1 gana el 1 y 2 gana el 2
+     */
     public static int ganador(int choosePlayer1, int choosePlayer2)
     {
         final int PIEDRA = 0;
@@ -60,11 +109,22 @@ public class PedraPaperTisoraFuncions {
         }
     }
     
+    /**
+     * Aumenta la puntuació en 1
+     * @param score
+     * @return nueva puntuación
+     */
     public static int aumentarMarcador(int score)
     {
         score++;
         return score;
     }
+    
+    /**
+     * Muestra la puntuación de los dos jugadores por consola
+     * @param pointPlayer1 puntuación del j1
+     * @param pointPlayer2 puntuación del J2
+     */
     public static void marcador(int pointPlayer1, int pointPlayer2)
     {
         System.out.println("***********************");
@@ -73,6 +133,10 @@ public class PedraPaperTisoraFuncions {
         System.out.println("***********************");
     }
     
+    /**
+     * Muestra por consola quien ha ganado
+     * @param ganador valor uqe marcara quien ha ganado
+     */
     public static void impGanador(int ganador)
     {
         switch (ganador) {
