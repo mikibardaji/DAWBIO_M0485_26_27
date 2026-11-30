@@ -44,7 +44,7 @@ public class estefany {
         // Mostramos si ha acertado o fallado
         if (resultado2 == 1) {
 
-            System.out.println("¡Has superado la segunda pregunta!");
+            System.out.println("Has superado la segunda pregunta!");
 
         } else {
 

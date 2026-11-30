@@ -22,13 +22,13 @@ public class Concurso {
         respuesta = PreguntaThor.PrimeraPregunta();
         //ir al verificador
         puntPregunta = PreguntaThor.respostaPrimera(respuesta);
-        System.out.println("pregunta 1 " + puntPregunta );
+//        System.out.println("pregunta 1 " + puntPregunta );
         puntsAcum += puntPregunta;
         
         
         respuesta = DylanPreguntes.PrimeraPregunta();
         puntPregunta = DylanPreguntes.respostaPrimera(respuesta);
-        System.out.println("pregunta 2 " + puntPregunta );
+ //       System.out.println("pregunta 2 " + puntPregunta );
         puntsAcum += puntPregunta;
         System.out.println("Llevas  " + puntsAcum + " puntos") ;
                 
