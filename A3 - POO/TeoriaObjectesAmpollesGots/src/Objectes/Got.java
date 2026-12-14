@@ -14,4 +14,8 @@ public class Got {
     private String contingut;
     private int mlActual;
     private int radiBase;
+    
+    //tots els objectes tenen el constructor buit predefinit
+    //els atributs es fiquen al seu valor per defecte
+    // int a 0 , booleamn a true, String = null
 }
