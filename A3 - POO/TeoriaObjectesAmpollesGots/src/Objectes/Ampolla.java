@@ -153,22 +153,33 @@ public class Ampolla {
         }
     }
     
+    public void llenarBotella()
+    {
+        mlActual = capacitatTotal;
+        this.tap = true;
+    }
+    
+    
     public void romperBotella()
     {
-        /*
-            private  String material; 
-    private int capacitatTotal;
-    private String contingut;
-    private boolean tap;
-    private int dosificador;
-    private int mlActual;
-        */
         material = "";
         capacitatTotal = 0;
         contingut = "";
         tap = false;
         dosificador = 0;
-        mlActual = 0;
-                
+        mlActual = 0;          
+    }
+    
+    public boolean estaVacia()
+    {
+        return this.mlActual == 0;
+        /*if (this.mlActual == 0)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }*/
     }
 }

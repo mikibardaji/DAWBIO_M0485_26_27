@@ -6,6 +6,7 @@ package teoriaobjectesampollesgots;
 
 import Objectes.Ampolla;
 import Objectes.Got;
+import java.util.Scanner;
 
 
 /**
@@ -21,10 +22,58 @@ public class TeoriaObjectesAmpollesGots {
         Ampolla bottle = new Ampolla();
         System.out.println("Botella recent creada-> " + bottle.getCapacitatTotal());
         Got glass = new Got();
-        int botle1;
-
-
-        bottle.setCapacitatTotal(500);
+        Ampolla normalBottle = new Ampolla(); //constructur buit
+       Ampolla plasticBottle = new Ampolla(1500, "Plastic"); //constructor parametre
+       Scanner sc = new Scanner(System.in);             
+       
+       //pruebasIniciales(bottle, glass,  normalBottle, plasticBottle);
+       //brazo que vierte liquido de la botella
+       //bottle.abrirTapon();
+       //llenado de botella
+//       int mlCapacidad = bottle.getCapacitatTotal();
+//       bottle.setmlActual(mlCapacidad);
+       bottle.llenarBotella();
+       while (!bottle.estaVacia())
+       {
+           int vertido = bottle.verter(); //ok podre servir
+           if (vertido == -1)
+           {
+               System.out.println("Abriendo botella... ");
+               bottle.abrirTapon();
+               vertido = bottle.verter();
+           }
+           System.out.println("Vertiendo liquido " + vertido);
+           
+           System.out.println("Botella le queda " + bottle.getmlActual() + " ml ");
+           System.out.println("Aprieta enter para volver a verter");
+           sc.nextLine();
+       }
+       
+        System.out.println("Botella vacia");
+//       else
+//       {
+//           System.out.println("no hay liquido");
+//       }
+       
+       
+       
+       
+       
+       
+    }
+    
+   
+    
+    
+    
+    
+    
+    
+    
+    
+    public static void pruebasIniciales(Ampolla bottle, Got glass, Ampolla normalBottle, Ampolla plasticBottle)
+    {
+                bottle.setCapacitatTotal(500);
         System.out.println("Capacitat botella -> " + bottle.getCapacitatTotal());
         bottle.setmlActual(800);
         System.out.println("Ml que te la botella " + bottle.getmlActual());
@@ -33,8 +82,7 @@ public class TeoriaObjectesAmpollesGots {
         bottle.setmlActual(-100);
        System.out.println("-100 Ml que te la botella " + bottle.getmlActual());
        
-       Ampolla normalBottle = new Ampolla(); //constructur buit
-       Ampolla plasticBottle = new Ampolla(1500, "Plastic"); //constructor parametre
+      
        
         System.out.println("normalBottle capacitat -> " + normalBottle.getCapacitatTotal());
         System.out.println("normaBottle material -> " + normalBottle.getMaterial());
@@ -51,8 +99,5 @@ public class TeoriaObjectesAmpollesGots {
         System.out.println("Got 1 material " + glass1.getMaterial());
         System.out.println("Got 2 material " + glass2.getMaterial());
         
-        glass1.setmlActual(50);
-        System.out.println("Got 1 mlActual " + glass1.getmlActual());
     }
-    
 }

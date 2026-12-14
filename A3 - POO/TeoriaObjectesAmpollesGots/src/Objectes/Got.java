@@ -22,7 +22,7 @@ public class Got {
     public Got()
     {
         material = "Vidre";
-        CapacitatTotal = 200;
+        CapacitatTotal = 250;
         mlActual = 0;
         contingut = "";
         radiBase = 4;
@@ -57,12 +57,12 @@ public class Got {
         return material;
     }
    
-    public int getmlActual()
+    public int getMlActual()
     {
         return this.mlActual;
     }
     
-    public void setmlActual(int mlActual)
+    public void setMlActual(int mlActual)
     {
         if (mlActual> this.CapacitatTotal)
         {
@@ -75,7 +75,25 @@ public class Got {
        else
         this.mlActual  = mlActual;
     }
+    
+    
     //tots els objectes tenen el constructor buit predefinit
     //els atributs es fiquen al seu valor per defecte
     // int a 0 , booleamn a true, String = null
+
+    public String getContingut() {
+        return contingut;
+    }
+
+    public void setRadiBase(int radiBase) {
+        this.radiBase = radiBase;
+    }
+
+
+
+    public int getRadiBase() {
+        return radiBase;
+    }
+    
+    
 }
