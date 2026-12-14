@@ -9,6 +9,7 @@ package Objectes;
  * @author mabardaji
  */
 public class Got {
+    //Atributs Objecte
     private String material; 
     private int CapacitatTotal;
     private String contingut;

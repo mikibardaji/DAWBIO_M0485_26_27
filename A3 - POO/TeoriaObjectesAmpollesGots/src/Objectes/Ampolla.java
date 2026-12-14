@@ -25,7 +25,7 @@ public class Ampolla {
         capacitatTotal = 1000;
         contingut = "";
         mlActual = 0;
-        tap = false;
+        tap = false; //destapada
     }
     
     public Ampolla(int capacitatNovaMaquina, String materiaNovaMaquina)
@@ -50,7 +50,8 @@ public class Ampolla {
     }
     
     public void setmlActual(int nouml)
-    {
+    {  //poden tenir validacions abans d'assignar o canviar el
+        //valor de la propietat.
        if (nouml> capacitatTotal)
         {
             mlActual = capacitatTotal;
@@ -72,8 +73,23 @@ public class Ampolla {
     }
 
     public String getMaterial() {
-        return material;
+        
+        return this.material;
     }
     
+    public void setContingut(String contingut)
+    {
+        
+        if (contingut.isEmpty())
+        {
+            System.out.println("El contingut no te informació");
+            //errors no els mostrarem el sout sino que retornaran
+            //
+        }
+        else
+        {
+            this.contingut = contingut;
+        }
+    }
     
 }
