@@ -37,11 +37,12 @@ public class TeoriaObjectesAmpollesGots {
        {
            int vertido = bottle.verter(); //ok podre servir
            if (vertido == -1)
-           {
+           { 
                System.out.println("Abriendo botella... ");
                bottle.abrirTapon();
                vertido = bottle.verter();
            }
+           //llenar el vaso en cada vuelta y mostrar cuantos ml tiene... 
            System.out.println("Vertiendo liquido " + vertido);
            
            System.out.println("Botella le queda " + bottle.getmlActual() + " ml ");
