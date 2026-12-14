@@ -25,6 +25,7 @@ public class Ampolla {
         capacitatTotal = 1000;
         contingut = "";
         mlActual = 0;
+        dosificador = 75;
         tap = false; //destapada
     }
     
@@ -34,6 +35,7 @@ public class Ampolla {
         capacitatTotal = capacitatNovaMaquina;
         contingut = "";
         mlActual = 0;
+        dosificador = 55;
         tap = false;
     }
     //metodes
@@ -92,4 +94,81 @@ public class Ampolla {
         }
     }
     
+    public void abrirTapon()
+    {
+        this.tap = false;
+    }
+    
+    public void cerrarTapon()
+    {
+        this.tap = true;
+    }
+    
+    public boolean estaCerrada()
+    {
+        return this.tap;
+    }
+    /** tirare una dosis de dosificador
+     * siempre que se pueda ....
+     * @return ml vertidos
+     */
+    public int verter()
+    {
+        int mlVertidos;
+        if (tap==false)
+        {
+            if (this.mlActual>= this.dosificador)
+            {
+                mlVertidos = this.dosificador;
+                this.mlActual -= this.dosificador; // this.mlActual = this.mlActual - 75;
+            }
+            else
+            {
+                mlVertidos = this.mlActual;
+                this.mlActual = 0;
+            }
+        }
+        else
+            {
+         mlVertidos = -1;       
+            }
+        return mlVertidos;
+    }
+    /**
+     * vacia la botella por completo , deja mlActua = 0
+     * @return ml que tenia la botella, -1 si esta tapada
+     */
+    public int buidar()
+    {
+        if (tap==false)
+        {
+            contingut = "";
+            int liquidBuidat = mlActual;
+            mlActual = 0; //canvio
+            return liquidBuidat;
+        }
+        else
+        {
+            return -1;
+        }
+    }
+    
+    public void romperBotella()
+    {
+        /*
+            private  String material; 
+    private int capacitatTotal;
+    private String contingut;
+    private boolean tap;
+    private int dosificador;
+    private int mlActual;
+        */
+        material = "";
+        capacitatTotal = 0;
+        contingut = "";
+        tap = false;
+        dosificador = 0;
+        mlActual = 0;
+                
+    }
 }

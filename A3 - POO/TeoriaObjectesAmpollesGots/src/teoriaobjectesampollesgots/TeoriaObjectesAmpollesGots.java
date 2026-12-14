@@ -51,7 +51,8 @@ public class TeoriaObjectesAmpollesGots {
         System.out.println("Got 1 material " + glass1.getMaterial());
         System.out.println("Got 2 material " + glass2.getMaterial());
         
-        
+        glass1.setmlActual(50);
+        System.out.println("Got 1 mlActual " + glass1.getmlActual());
     }
     
 }

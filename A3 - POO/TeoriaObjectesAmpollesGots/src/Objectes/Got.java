@@ -13,7 +13,7 @@ public class Got {
     private String material; 
     private int CapacitatTotal;
     private String contingut;
-    private int mlActual;
+    private int mlActual; // <-- 
     private int radiBase;
     
     
@@ -57,6 +57,24 @@ public class Got {
         return material;
     }
    
+    public int getmlActual()
+    {
+        return this.mlActual;
+    }
+    
+    public void setmlActual(int mlActual)
+    {
+        if (mlActual> this.CapacitatTotal)
+        {
+            mlActual = CapacitatTotal;
+        }
+       else if(mlActual<0)
+       {
+           this.mlActual = 0;
+       }
+       else
+        this.mlActual  = mlActual;
+    }
     //tots els objectes tenen el constructor buit predefinit
     //els atributs es fiquen al seu valor per defecte
     // int a 0 , booleamn a true, String = null
