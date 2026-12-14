@@ -25,7 +25,7 @@ public class TeoriaObjectesAmpollesGots {
         Ampolla normalBottle = new Ampolla(); //constructur buit
        Ampolla plasticBottle = new Ampolla(1500, "Plastic"); //constructor parametre
        Scanner sc = new Scanner(System.in);             
-       
+       int sobra;
        //pruebasIniciales(bottle, glass,  normalBottle, plasticBottle);
        //brazo que vierte liquido de la botella
        //bottle.abrirTapon();
@@ -43,9 +43,18 @@ public class TeoriaObjectesAmpollesGots {
                vertido = bottle.verter();
            }
            //llenar el vaso en cada vuelta y mostrar cuantos ml tiene... 
-           System.out.println("Vertiendo liquido " + vertido);
            
+           System.out.println("Vertiendo liquido " + vertido);
+           if (!glass.isLleno())
+           {
+               sobra = glass.rellenar(vertido);
+           }
+           else
+           {
+               System.out.println("Vaso lleno ya no le tiro el liquido al vaso");
+           }
            System.out.println("Botella le queda " + bottle.getmlActual() + " ml ");
+           System.out.println("Vaso tiene " + glass.getMlActual() + " ml liquidos");
            System.out.println("Aprieta enter para volver a verter");
            sc.nextLine();
        }

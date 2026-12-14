@@ -62,6 +62,27 @@ public class Got {
         return this.mlActual;
     }
     
+    public int rellenar(int mlanyadir)
+    {
+        int sobra=0;
+        if ((this.mlActual + mlanyadir) < this.CapacitatTotal)
+        {
+            this.mlActual += mlanyadir;
+            sobra = 0;
+        }
+        else
+        {
+            sobra = this.mlActual + mlanyadir - this.CapacitatTotal;
+            this.mlActual = this.CapacitatTotal;
+        }
+        return sobra;
+        
+    }
+    
+    public boolean isLleno()
+    {
+        return this.mlActual == this.CapacitatTotal;
+    }
     public void setMlActual(int mlActual)
     {
         if (mlActual> this.CapacitatTotal)
