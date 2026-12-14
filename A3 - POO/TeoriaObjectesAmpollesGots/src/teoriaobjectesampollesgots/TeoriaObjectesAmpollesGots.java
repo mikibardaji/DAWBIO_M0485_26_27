@@ -41,6 +41,17 @@ public class TeoriaObjectesAmpollesGots {
         System.out.println("plastic capacitat -> " + plasticBottle.getCapacitatTotal());
         System.out.println("plasticbottle material -> " + plasticBottle.getMaterial());
        
+        //crear 2 gots 
+        Got glass1 = new Got();
+        Got glass2 = new Got("Paper", 150); 
+        // i mostrar la capacitat total de cada got per consolta
+        //i el seu material
+        System.out.println("Got 1 capacitat " + glass1.getCapacitatTotal());
+        System.out.println("Got 2 capacitat " + glass2.getCapacitatTotal());
+        System.out.println("Got 1 material " + glass1.getMaterial());
+        System.out.println("Got 2 material " + glass2.getMaterial());
+        
+        
     }
     
 }

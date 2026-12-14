@@ -16,6 +16,47 @@ public class Got {
     private int mlActual;
     private int radiBase;
     
+    
+    //2 constructors
+    //1 per defecte per les maquines que creen els gots mes generals
+    public Got()
+    {
+        material = "Vidre";
+        CapacitatTotal = 200;
+        mlActual = 0;
+        contingut = "";
+        radiBase = 4;
+    }
+    //1 alter per poder crear altres gots canviant-lo el material i la capacitat total
+    public Got(String material, int capacitatTotal)
+    {
+        if (!material.equalsIgnoreCase("Vidre") && !material.equalsIgnoreCase("Paper"))
+        {
+            this.material = "Paper";
+        }
+        else
+        {
+            this.material = material;
+        }
+        
+        this.CapacitatTotal = capacitatTotal;
+        mlActual = 0;
+        contingut = "";
+        radiBase = 4;
+    }
+    
+    //crea els metodes que ens retornin els valors dels atributs mlActual i material
+    public int getCapacitatTotal()
+    {
+        return CapacitatTotal;
+    }
+    
+    
+    public String getMaterial()
+    {
+        return material;
+    }
+   
     //tots els objectes tenen el constructor buit predefinit
     //els atributs es fiquen al seu valor per defecte
     // int a 0 , booleamn a true, String = null
