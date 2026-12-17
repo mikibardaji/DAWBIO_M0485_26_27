@@ -22,6 +22,7 @@ public class TeoriaObjectesAmpollesGots {
         Ampolla bottle = new Ampolla();
         System.out.println("Botella recent creada-> " + bottle.getCapacitatTotal());
         Got glass = new Got();
+        Got glass2 = new Got();
         Ampolla normalBottle = new Ampolla(); //constructur buit
        Ampolla plasticBottle = new Ampolla(1500, "Plastic"); //constructor parametre
        Scanner sc = new Scanner(System.in);             
@@ -48,6 +49,14 @@ public class TeoriaObjectesAmpollesGots {
            if (!glass.isLleno())
            {
                sobra = glass.rellenar(vertido);
+               if (sobra>0)
+               {
+                   sobra = glass2.rellenar(sobra);
+               }
+           }
+           else if (!glass2.isLleno())
+           {
+               sobra = glass2.rellenar(vertido);
            }
            else
            {
@@ -55,6 +64,7 @@ public class TeoriaObjectesAmpollesGots {
            }
            System.out.println("Botella le queda " + bottle.getmlActual() + " ml ");
            System.out.println("Vaso tiene " + glass.getMlActual() + " ml liquidos");
+           System.out.println("Vaso2 tiene " + glass2.getMlActual() + " ml liquidos");
            System.out.println("Aprieta enter para volver a verter");
            sc.nextLine();
        }
@@ -64,11 +74,7 @@ public class TeoriaObjectesAmpollesGots {
 //       {
 //           System.out.println("no hay liquido");
 //       }
-       
-       
-       
-       
-       
+
        
     }
     
